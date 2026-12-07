@@ -3,7 +3,7 @@ services:
     name: electromart-api
     runtime: node
     region: singapore
-    plan: starter
+    plan: free
     buildCommand: cd server && npm ci
     startCommand: cd server && npm start
     healthCheckPath: /api/health

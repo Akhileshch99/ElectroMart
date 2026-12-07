@@ -87,6 +87,8 @@ For cross-origin cookie authentication, deploy the client and API over HTTPS and
 
 ### Render API
 
+For the full API deployment checklist, see the [step-by-step Render server guide](server/README.md).
+
 1. Create a MongoDB Atlas database and restricted database user. Add the Render service's outbound IP addresses to the Atlas network access list; do not use a public allow-all rule for production.
 2. Create a Render Blueprint from this repository using [`render.yaml`](render.yaml). It builds with the committed server lockfile and starts the API with `npm start`.
 3. In Render, set `MONGODB_URI` and `CLIENT_URL` (the exact Vercel origin, without a trailing slash). The blueprint generates `JWT_SECRET` and enables secure production cookies. Add Stripe, Cloudinary, and SMTP values only if using those integrations.
